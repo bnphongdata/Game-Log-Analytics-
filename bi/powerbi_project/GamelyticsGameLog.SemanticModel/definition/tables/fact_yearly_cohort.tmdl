@@ -1,0 +1,74 @@
+/// Yearly cohort retention stability (2013 to 2020)
+table fact_yearly_cohort
+	lineageTag: f1d95e83-5c47-513f-9e20-cf9da00ed4b2
+
+	measure 'Yearly Rolling D1+ %' = DIVIDE(AVERAGE('fact_yearly_cohort'[rolling_d1_pct]), 100, 0)
+		formatString: 0.00%
+		displayFolder: 01 Yearly Cohort
+		lineageTag: f94dc238-e644-5f1d-900f-ec9feef49acc
+
+	measure 'Yearly Classic D7 %' = DIVIDE(AVERAGE('fact_yearly_cohort'[classic_d7_pct]), 100, 0)
+		formatString: 0.00%
+		displayFolder: 01 Yearly Cohort
+		lineageTag: a3797e9c-7c13-5982-b458-1c778d003e11
+
+	measure 'Yearly Classic D1 %' = DIVIDE(AVERAGE('fact_yearly_cohort'[classic_d1_pct]), 100, 0)
+		formatString: 0.00%
+		displayFolder: 01 Yearly Cohort
+		lineageTag: 71a6199d-4203-5081-9fc4-7f8868800364
+
+	column reg_year
+		dataType: int64
+		isUnique
+		isKey
+		isNullable: false
+		lineageTag: 662649a9-d4fc-54d7-b9e9-eb092234669b
+		summarizeBy: none
+		sourceColumn: reg_year
+
+	column cohort_users
+		dataType: int64
+		lineageTag: 525bc222-b9e9-5173-b5f2-d9933427973f
+		summarizeBy: none
+		sourceColumn: cohort_users
+
+	column classic_d1_pct
+		dataType: double
+		lineageTag: eb8fd513-674b-5aba-a320-be0821700a25
+		summarizeBy: none
+		sourceColumn: classic_d1_pct
+
+	column classic_d7_pct
+		dataType: double
+		lineageTag: 0f51ef0f-1991-5713-9c70-c8be232ed611
+		summarizeBy: none
+		sourceColumn: classic_d7_pct
+
+	column classic_d30_pct
+		dataType: double
+		lineageTag: 99a428a4-c0a7-5a3c-9024-d80132ebe62e
+		summarizeBy: none
+		sourceColumn: classic_d30_pct
+
+	column rolling_d1_pct
+		dataType: double
+		lineageTag: 4d44d4a5-90c1-523a-943d-3ab1eec56c01
+		summarizeBy: none
+		sourceColumn: rolling_d1_pct
+
+	column rolling_d7_pct
+		dataType: double
+		lineageTag: d49a05f0-daf7-5398-a651-fda82b88e2a3
+		summarizeBy: none
+		sourceColumn: rolling_d7_pct
+
+	partition fact_yearly_cohort = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fact_yearly_cohort.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(PromotedHeaders, {{"reg_year", Int64.Type}, {"cohort_users", Int64.Type}, {"classic_d1_pct", type number}, {"classic_d7_pct", type number}, {"classic_d30_pct", type number}, {"rolling_d1_pct", type number}, {"rolling_d7_pct", type number}}, "en-US")
+				in
+				    Typed
+

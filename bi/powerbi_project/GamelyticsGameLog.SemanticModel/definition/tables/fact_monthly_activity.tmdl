@@ -1,0 +1,105 @@
+/// Monthly DAU, MAU, registrations and cohort retention
+table fact_monthly_activity
+	lineageTag: dbc2693c-d087-5dfb-9f3c-3aaccaa5c0eb
+
+	measure 'Monthly New Regs' = SUM('fact_monthly_activity'[new_regs])
+		formatString: #,##0
+		displayFolder: 01 Growth & Activity
+		lineageTag: 09826a90-fee9-55af-acd1-eae4c751f1d8
+
+	measure 'Monthly Logins' = SUM('fact_monthly_activity'[monthly_logins])
+		formatString: #,##0
+		displayFolder: 01 Growth & Activity
+		lineageTag: 54e0197d-32e9-5f25-8a9b-eaf0172cc76a
+
+	measure 'Peak MAU' = MAX('fact_monthly_activity'[mau])
+		formatString: #,##0
+		displayFolder: 01 Growth & Activity
+		lineageTag: d05d7432-6104-509b-88b3-7b08b51ab0c3
+
+	measure 'Avg Daily DAU' = AVERAGE('fact_monthly_activity'[avg_dau])
+		formatString: #,##0
+		displayFolder: 01 Growth & Activity
+		lineageTag: 8c62d56a-b23b-517c-89c9-086d56d5277e
+
+	measure 'Stickiness %' = DIVIDE(AVERAGE('fact_monthly_activity'[avg_dau]), AVERAGE('fact_monthly_activity'[mau]), 0)
+		formatString: 0.00%
+		displayFolder: 01 Growth & Activity
+		lineageTag: 5682b229-d69e-5f2e-b9f6-4d832e969a22
+
+	measure 'Monthly Cohort D7 %' = DIVIDE(AVERAGE('fact_monthly_activity'[cohort_d7_pct]), 100, 0)
+		formatString: 0.00%
+		displayFolder: 02 Monthly Cohort
+		lineageTag: 1ec253fb-6476-5124-860c-e200f5d88553
+
+	measure 'Monthly Rolling D1+ %' = DIVIDE(AVERAGE('fact_monthly_activity'[cohort_rolling_d1_pct]), 100, 0)
+		formatString: 0.00%
+		displayFolder: 02 Monthly Cohort
+		lineageTag: b251df0f-27e7-5bcf-becc-febe0f9f73b6
+
+	column month_sk
+		dataType: int64
+		isHidden
+		isNullable: false
+		lineageTag: be49dec2-1d82-5350-96dd-189bd1efe13f
+		summarizeBy: none
+		sourceColumn: month_sk
+
+	column new_regs
+		dataType: int64
+		lineageTag: 1b5e5b67-9ee1-5e3d-9ced-7a1119d8a1bf
+		summarizeBy: none
+		sourceColumn: new_regs
+
+	column avg_dau
+		dataType: double
+		lineageTag: 445f7565-8e36-58c3-a9ad-ae9662262659
+		summarizeBy: none
+		sourceColumn: avg_dau
+
+	column max_dau
+		dataType: int64
+		lineageTag: 20a98d12-7789-5276-aab1-4678699b96d3
+		summarizeBy: none
+		sourceColumn: max_dau
+
+	column mau
+		dataType: int64
+		lineageTag: 130a8bc9-6845-58b8-a770-635a24b4e262
+		summarizeBy: none
+		sourceColumn: mau
+
+	column monthly_logins
+		dataType: int64
+		lineageTag: d24ef5c1-117e-5a4a-ac90-327651d2c89f
+		summarizeBy: none
+		sourceColumn: monthly_logins
+
+	column cohort_d1_pct
+		dataType: double
+		lineageTag: c74db112-12f3-57e0-9356-1581ed76e526
+		summarizeBy: none
+		sourceColumn: cohort_d1_pct
+
+	column cohort_d7_pct
+		dataType: double
+		lineageTag: afd360c3-3bfd-550e-8048-7057b50d26e7
+		summarizeBy: none
+		sourceColumn: cohort_d7_pct
+
+	column cohort_rolling_d1_pct
+		dataType: double
+		lineageTag: 82b4bb83-b7e1-560c-afd3-caf1711b44e9
+		summarizeBy: none
+		sourceColumn: cohort_rolling_d1_pct
+
+	partition fact_monthly_activity = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fact_monthly_activity.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(PromotedHeaders, {{"month_sk", Int64.Type}, {"new_regs", Int64.Type}, {"avg_dau", type number}, {"max_dau", Int64.Type}, {"mau", Int64.Type}, {"monthly_logins", Int64.Type}, {"cohort_d1_pct", type number}, {"cohort_d7_pct", type number}, {"cohort_rolling_d1_pct", type number}}, "en-US")
+				in
+				    Typed
+

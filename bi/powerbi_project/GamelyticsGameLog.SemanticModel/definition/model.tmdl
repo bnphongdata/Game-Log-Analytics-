@@ -1,0 +1,21 @@
+model GameLogModel
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["dim_month","fact_monthly_activity","fact_retention_curve","fact_engagement_tiers","fact_yearly_cohort","DataFolder"]
+
+ref table dim_month
+ref table fact_monthly_activity
+ref table fact_retention_curve
+ref table fact_engagement_tiers
+ref table fact_yearly_cohort
+
+ref cultureInfo en-US
+

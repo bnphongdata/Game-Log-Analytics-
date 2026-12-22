@@ -1,0 +1,108 @@
+/// Player engagement tiers across 1,000,000 users and 9,601,013 login days
+table fact_engagement_tiers
+	lineageTag: 1cf69dc7-a0e6-56ff-a6e9-13889ee5fa38
+
+	measure 'Total Players' = SUM('fact_engagement_tiers'[users])
+		formatString: #,##0
+		displayFolder: 01 Engagement Overview
+		lineageTag: 19717f60-5113-5c56-8536-bdeda1e8587b
+
+	measure 'Total Logins' = SUM('fact_engagement_tiers'[total_logins])
+		formatString: #,##0
+		displayFolder: 01 Engagement Overview
+		lineageTag: c220ccf3-340c-5f00-a986-e17322d88345
+
+	measure 'User Share %' = DIVIDE(SUM('fact_engagement_tiers'[users]), CALCULATE(SUM('fact_engagement_tiers'[users]), ALLSELECTED('fact_engagement_tiers')), 0)
+		formatString: 0.00%
+		displayFolder: 01 Engagement Overview
+		lineageTag: 0a866bef-a686-5040-82dd-b601dce7a502
+
+	measure 'Login Share %' = DIVIDE(SUM('fact_engagement_tiers'[total_logins]), CALCULATE(SUM('fact_engagement_tiers'[total_logins]), ALLSELECTED('fact_engagement_tiers')), 0)
+		formatString: 0.00%
+		displayFolder: 01 Engagement Overview
+		lineageTag: dea7e652-c74b-5350-98f6-61a410207cbe
+
+	measure 'Day-0 Churn %' = DIVIDE(CALCULATE(SUM('fact_engagement_tiers'[users]), 'fact_engagement_tiers'[tier_code] = "1_day_only"), [Total Players], 0)
+		formatString: 0.00%
+		displayFolder: 01 Engagement Overview
+		lineageTag: 5427ae92-6ed6-55b5-9c01-84ed3fc4adae
+
+	measure 'Avg Logins per Player' = DIVIDE([Total Logins], [Total Players], 0)
+		formatString: #,##0.00
+		displayFolder: 01 Engagement Overview
+		lineageTag: 938e02c5-1ee7-5d14-97a8-5c1967d4b1bd
+
+	measure 'Avg Return Gap (Days)' = 4.00
+		formatString: 0.00
+		displayFolder: 01 Engagement Overview
+		lineageTag: 11d4c832-71c8-57c8-b4b1-e6661ef7ba55
+
+	column tier_code
+		dataType: string
+		isUnique
+		isKey
+		isNullable: false
+		lineageTag: ab30884c-9020-54a6-8fc5-f01ac9646d20
+		summarizeBy: none
+		sourceColumn: tier_code
+
+	column tier_name
+		dataType: string
+		lineageTag: 7540955d-67e5-5624-9db0-2066f8965627
+		summarizeBy: none
+		sourceColumn: tier_name
+		sortByColumn: sort_order
+
+	column sort_order
+		dataType: int64
+		isHidden
+		lineageTag: d8a2465f-2b95-5ec1-9970-0477aec598fd
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	column users
+		dataType: int64
+		lineageTag: 102c8dba-8836-5f73-afc4-b967eef52a5c
+		summarizeBy: none
+		sourceColumn: users
+
+	column user_share_pct
+		dataType: double
+		lineageTag: c87ae0f7-5384-5b0b-a3e4-79b6907bb9f2
+		summarizeBy: none
+		sourceColumn: user_share_pct
+
+	column total_logins
+		dataType: int64
+		lineageTag: fb053804-76a2-5c58-9d78-af6faf97b03c
+		summarizeBy: none
+		sourceColumn: total_logins
+
+	column login_share_pct
+		dataType: double
+		lineageTag: 2b77f054-a2f1-5c55-98d5-3b2181dd9176
+		summarizeBy: none
+		sourceColumn: login_share_pct
+
+	column avg_logins
+		dataType: double
+		lineageTag: 77ecb513-5f5a-5ed0-9b1b-e5ee999469dd
+		summarizeBy: none
+		sourceColumn: avg_logins
+
+	column median_lifespan_days
+		dataType: double
+		lineageTag: 4c56a40c-9552-54df-bc84-01fb5fd7fbd4
+		summarizeBy: none
+		sourceColumn: median_lifespan_days
+
+	partition fact_engagement_tiers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fact_engagement_tiers.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(PromotedHeaders, {{"tier_code", type text}, {"tier_name", type text}, {"sort_order", Int64.Type}, {"users", Int64.Type}, {"user_share_pct", type number}, {"total_logins", Int64.Type}, {"login_share_pct", type number}, {"avg_logins", type number}, {"median_lifespan_days", type number}}, "en-US")
+				in
+				    Typed
+

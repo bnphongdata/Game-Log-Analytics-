@@ -1,0 +1,966 @@
+{
+  "data_audit": {
+    "reg_rows": 1000000,
+    "reg_unique_uids": 1000000,
+    "min_uid": 1,
+    "max_uid": 1110622,
+    "min_date_utc": "1998-11-18",
+    "max_date_utc": "2020-09-23",
+    "auth_rows": 9601013,
+    "auth_unique_uids": 1000000,
+    "auth_unique_uid_dates": 9601013,
+    "auth_before_reg": 0,
+    "auth_exact_eq_reg": 1000000,
+    "orphan_auth_uids": 0
+  },
+  "ab_scope_check": {
+    "ab_rows": 404770,
+    "matched_uids": 364555,
+    "unmatched_uids": 40215,
+    "matched_pct": 90.06,
+    "by_group": [
+      {
+        "testgroup": "a",
+        "ab_users": 202103,
+        "id_overlap_count": 181982,
+        "id_overlap_pct": 90.04,
+        "min_overlap_reg_year": 1999,
+        "max_overlap_reg_year": 2019,
+        "avg_logins": 17.22,
+        "d1_pct": 2.033,
+        "d7_pct": 5.908
+      },
+      {
+        "testgroup": "b",
+        "ab_users": 202667,
+        "id_overlap_count": 182573,
+        "id_overlap_pct": 90.09,
+        "min_overlap_reg_year": 1998,
+        "max_overlap_reg_year": 2019,
+        "avg_logins": 17.34,
+        "d1_pct": 1.992,
+        "d7_pct": 5.941
+      }
+    ]
+  },
+  "retention": {
+    "classic_milestones": {
+      "d1": {
+        "day_n": 1,
+        "eligible_users": 998952,
+        "retained_users": 20071,
+        "classic_retention_pct": 2.0092056475185993,
+        "ci_low_pct": 1.9818734269298335,
+        "ci_high_pct": 2.036906976386044
+      },
+      "d3": {
+        "day_n": 3,
+        "eligible_users": 995673,
+        "retained_users": 46338,
+        "classic_retention_pct": 4.653937587943029,
+        "ci_low_pct": 4.6127352208639065,
+        "ci_high_pct": 4.695489870629474
+      },
+      "d6": {
+        "day_n": 6,
+        "eligible_users": 990773,
+        "retained_users": 68194,
+        "classic_retention_pct": 6.882908597630336,
+        "ci_low_pct": 6.833225074592204,
+        "ci_high_pct": 6.932926481770539
+      },
+      "d7": {
+        "day_n": 7,
+        "eligible_users": 989145,
+        "retained_users": 58140,
+        "classic_retention_pct": 5.877803557617943,
+        "ci_low_pct": 5.831621497570561,
+        "ci_high_pct": 5.924328336218335
+      },
+      "d14": {
+        "day_n": 14,
+        "eligible_users": 977825,
+        "retained_users": 44726,
+        "classic_retention_pct": 4.574029095185743,
+        "ci_low_pct": 4.532796968473956,
+        "ci_high_pct": 4.615618152277171
+      },
+      "d30": {
+        "day_n": 30,
+        "eligible_users": 952434,
+        "retained_users": 26971,
+        "classic_retention_pct": 2.8317972688921227,
+        "ci_low_pct": 2.798672658687346,
+        "ci_high_pct": 2.8653023792402097
+      }
+    },
+    "rolling_milestones": {
+      "d1": {
+        "day_n": 1,
+        "eligible_users": 998952,
+        "rolling_users": 238378,
+        "rolling_retention_pct": 23.862808223017723,
+        "ci_low_pct": 23.779321023660692,
+        "ci_high_pct": 23.946496449550832
+      },
+      "d3": {
+        "day_n": 3,
+        "eligible_users": 995673,
+        "rolling_users": 233221,
+        "rolling_retention_pct": 23.423453282352742,
+        "ci_low_pct": 23.34036593241383,
+        "ci_high_pct": 23.506745711806616
+      },
+      "d6": {
+        "day_n": 6,
+        "eligible_users": 990773,
+        "rolling_users": 219341,
+        "rolling_retention_pct": 22.138370746881474,
+        "ci_low_pct": 22.05672588937971,
+        "ci_high_pct": 22.22023166360151
+      },
+      "d7": {
+        "day_n": 7,
+        "eligible_users": 989145,
+        "rolling_users": 213281,
+        "rolling_retention_pct": 21.56215721658604,
+        "ci_low_pct": 21.48122110375059,
+        "ci_high_pct": 21.643314219973533
+      },
+      "d14": {
+        "day_n": 14,
+        "eligible_users": 977825,
+        "rolling_users": 178632,
+        "rolling_retention_pct": 18.26829954235165,
+        "ci_low_pct": 18.191834650327767,
+        "ci_high_pct": 18.34501376328728
+      },
+      "d30": {
+        "day_n": 30,
+        "eligible_users": 952434,
+        "rolling_users": 102106,
+        "rolling_retention_pct": 10.720532866319346,
+        "ci_low_pct": 10.658558180370987,
+        "ci_high_pct": 10.782824414942302
+      }
+    },
+    "curve_d0_to_d35": [
+      {
+        "day_n": 0,
+        "eligible_users": 1000000,
+        "retained_users": 1000000,
+        "classic_retention_pct": 100.0,
+        "ci_low_pct": 99.99961584147576,
+        "ci_high_pct": 99.99999999999997
+      },
+      {
+        "day_n": 1,
+        "eligible_users": 998952,
+        "retained_users": 20071,
+        "classic_retention_pct": 2.0092056475185993,
+        "ci_low_pct": 1.9818734269298335,
+        "ci_high_pct": 2.036906976386044
+      },
+      {
+        "day_n": 2,
+        "eligible_users": 997311,
+        "retained_users": 40997,
+        "classic_retention_pct": 4.110753817013951,
+        "ci_low_pct": 4.071964197627078,
+        "ci_high_pct": 4.149896961929137
+      },
+      {
+        "day_n": 3,
+        "eligible_users": 995673,
+        "retained_users": 46338,
+        "classic_retention_pct": 4.653937587943029,
+        "ci_low_pct": 4.6127352208639065,
+        "ci_high_pct": 4.695489870629474
+      },
+      {
+        "day_n": 4,
+        "eligible_users": 994037,
+        "retained_users": 52258,
+        "classic_retention_pct": 5.257148375764685,
+        "ci_low_pct": 5.213447447663124,
+        "ci_high_pct": 5.3011951329944
+      },
+      {
+        "day_n": 5,
+        "eligible_users": 992403,
+        "retained_users": 59863,
+        "classic_retention_pct": 6.032126061690664,
+        "ci_low_pct": 5.9854538793666805,
+        "ci_high_pct": 6.079138642684712
+      },
+      {
+        "day_n": 6,
+        "eligible_users": 990773,
+        "retained_users": 68194,
+        "classic_retention_pct": 6.882908597630336,
+        "ci_low_pct": 6.833225074592204,
+        "ci_high_pct": 6.932926481770539
+      },
+      {
+        "day_n": 7,
+        "eligible_users": 989145,
+        "retained_users": 58140,
+        "classic_retention_pct": 5.877803557617943,
+        "ci_low_pct": 5.831621497570561,
+        "ci_high_pct": 5.924328336218335
+      },
+      {
+        "day_n": 8,
+        "eligible_users": 987520,
+        "retained_users": 47335,
+        "classic_retention_pct": 4.7933206416072585,
+        "ci_low_pct": 4.751361985684268,
+        "ci_high_pct": 4.835631017604455
+      },
+      {
+        "day_n": 9,
+        "eligible_users": 985897,
+        "retained_users": 50222,
+        "classic_retention_pct": 5.094041263945423,
+        "ci_low_pct": 5.05081312151021,
+        "ci_high_pct": 5.137619361921398
+      },
+      {
+        "day_n": 10,
+        "eligible_users": 984278,
+        "retained_users": 50759,
+        "classic_retention_pct": 5.156978008245638,
+        "ci_low_pct": 5.113461206695508,
+        "ci_high_pct": 5.200844849684757
+      },
+      {
+        "day_n": 11,
+        "eligible_users": 982660,
+        "retained_users": 50814,
+        "classic_retention_pct": 5.171066289459223,
+        "ci_low_pct": 5.127457329434115,
+        "ci_high_pct": 5.215025755576957
+      },
+      {
+        "day_n": 12,
+        "eligible_users": 981046,
+        "retained_users": 49891,
+        "classic_retention_pct": 5.0854903847526005,
+        "ci_low_pct": 5.042190538329624,
+        "ci_high_pct": 5.129141984109671
+      },
+      {
+        "day_n": 13,
+        "eligible_users": 979434,
+        "retained_users": 48154,
+        "classic_retention_pct": 4.916513006491504,
+        "ci_low_pct": 4.873869261551512,
+        "ci_high_pct": 4.959510408838385
+      },
+      {
+        "day_n": 14,
+        "eligible_users": 977825,
+        "retained_users": 44726,
+        "classic_retention_pct": 4.574029095185743,
+        "ci_low_pct": 4.532796968473956,
+        "ci_high_pct": 4.615618152277171
+      },
+      {
+        "day_n": 15,
+        "eligible_users": 976218,
+        "retained_users": 44711,
+        "classic_retention_pct": 4.580022085230963,
+        "ci_low_pct": 4.538730319152882,
+        "ci_high_pct": 4.621671322079972
+      },
+      {
+        "day_n": 16,
+        "eligible_users": 974614,
+        "retained_users": 43781,
+        "classic_retention_pct": 4.492137400037348,
+        "ci_low_pct": 4.451193367582527,
+        "ci_high_pct": 4.5334401843998435
+      },
+      {
+        "day_n": 17,
+        "eligible_users": 973013,
+        "retained_users": 42721,
+        "classic_retention_pct": 4.390588820498801,
+        "ci_low_pct": 4.35005788537879,
+        "ci_high_pct": 4.431479899670789
+      },
+      {
+        "day_n": 18,
+        "eligible_users": 971414,
+        "retained_users": 41278,
+        "classic_retention_pct": 4.2492696213972625,
+        "ci_low_pct": 4.209337502548796,
+        "ci_high_pct": 4.289563594842784
+      },
+      {
+        "day_n": 19,
+        "eligible_users": 969818,
+        "retained_users": 39901,
+        "classic_retention_pct": 4.114277111787985,
+        "ci_low_pct": 4.074927814735531,
+        "ci_high_pct": 4.15398992837668
+      },
+      {
+        "day_n": 20,
+        "eligible_users": 968225,
+        "retained_users": 38618,
+        "classic_retention_pct": 3.988535722585143,
+        "ci_low_pct": 3.9497384345332907,
+        "ci_high_pct": 4.027698126059245
+      },
+      {
+        "day_n": 21,
+        "eligible_users": 966634,
+        "retained_users": 37405,
+        "classic_retention_pct": 3.8696135248708408,
+        "ci_low_pct": 3.8313471294276917,
+        "ci_high_pct": 3.9082465819220014
+      },
+      {
+        "day_n": 22,
+        "eligible_users": 965046,
+        "retained_users": 36440,
+        "classic_retention_pct": 3.7759858079303994,
+        "ci_low_pct": 3.738138335902455,
+        "ci_high_pct": 3.814201290324784
+      },
+      {
+        "day_n": 23,
+        "eligible_users": 963460,
+        "retained_users": 35342,
+        "classic_retention_pct": 3.6682373943910487,
+        "ci_low_pct": 3.630885345521485,
+        "ci_high_pct": 3.7059589186711905
+      },
+      {
+        "day_n": 24,
+        "eligible_users": 961877,
+        "retained_users": 34098,
+        "classic_retention_pct": 3.5449438961530424,
+        "ci_low_pct": 3.508174865708888,
+        "ci_high_pct": 3.582083994895495
+      },
+      {
+        "day_n": 25,
+        "eligible_users": 960297,
+        "retained_users": 32462,
+        "classic_retention_pct": 3.380412518210512,
+        "ci_low_pct": 3.344451734658533,
+        "ci_high_pct": 3.4167462969729745
+      },
+      {
+        "day_n": 26,
+        "eligible_users": 958719,
+        "retained_users": 31601,
+        "classic_retention_pct": 3.2961691590549473,
+        "ci_low_pct": 3.260617327783804,
+        "ci_high_pct": 3.332095274590057
+      },
+      {
+        "day_n": 27,
+        "eligible_users": 957144,
+        "retained_users": 30300,
+        "classic_retention_pct": 3.16566786188912,
+        "ci_low_pct": 3.130779020945905,
+        "ci_high_pct": 3.2009326505439044
+      },
+      {
+        "day_n": 28,
+        "eligible_users": 955571,
+        "retained_users": 29139,
+        "classic_retention_pct": 3.049380946052151,
+        "ci_low_pct": 3.0150941343013287,
+        "ci_high_pct": 3.0840452593660235
+      },
+      {
+        "day_n": 29,
+        "eligible_users": 954001,
+        "retained_users": 27955,
+        "classic_retention_pct": 2.9302904294649585,
+        "ci_low_pct": 2.8966357284715127,
+        "ci_high_pct": 2.9643242123842004
+      },
+      {
+        "day_n": 30,
+        "eligible_users": 952434,
+        "retained_users": 26971,
+        "classic_retention_pct": 2.8317972688921227,
+        "ci_low_pct": 2.798672658687346,
+        "ci_high_pct": 2.8653023792402097
+      },
+      {
+        "day_n": 31,
+        "eligible_users": 950869,
+        "retained_users": 25757,
+        "classic_retention_pct": 2.7087853321540614,
+        "ci_low_pct": 2.6763456914840478,
+        "ci_high_pct": 2.741607093171444
+      },
+      {
+        "day_n": 32,
+        "eligible_users": 949307,
+        "retained_users": 24432,
+        "classic_retention_pct": 2.573666895956735,
+        "ci_low_pct": 2.5420040761555422,
+        "ci_high_pct": 2.6057135584220337
+      },
+      {
+        "day_n": 33,
+        "eligible_users": 947747,
+        "retained_users": 23429,
+        "classic_retention_pct": 2.472073243175658,
+        "ci_low_pct": 2.441004206572446,
+        "ci_high_pct": 2.503527577845439
+      },
+      {
+        "day_n": 34,
+        "eligible_users": 946190,
+        "retained_users": 22412,
+        "classic_retention_pct": 2.368657457804458,
+        "ci_low_pct": 2.3382086098728907,
+        "ci_high_pct": 2.399493077573814
+      },
+      {
+        "day_n": 35,
+        "eligible_users": 944635,
+        "retained_users": 21312,
+        "classic_retention_pct": 2.25610950261212,
+        "ci_low_pct": 2.226356397345068,
+        "ci_high_pct": 2.2862509318007764
+      }
+    ]
+  },
+  "first_return": {
+    "returning_users": 238378,
+    "returning_pct_of_total": 23.84,
+    "mean_day": 3.99,
+    "p25_day": 2.0,
+    "median_day": 4.0,
+    "p75_day": 5.0,
+    "max_day": 7,
+    "d1_count": 20071,
+    "d1_share_of_returning_pct": 8.42,
+    "d2_7_count": 218307,
+    "d2_7_share_of_returning_pct": 91.58,
+    "after_d7_count": 0,
+    "by_day": [
+      {
+        "day_n": 1,
+        "users": 20071,
+        "share_of_returning_pct": 8.42,
+        "share_of_total_pct": 2.007
+      },
+      {
+        "day_n": 2,
+        "users": 39998,
+        "share_of_returning_pct": 16.78,
+        "share_of_total_pct": 4.0
+      },
+      {
+        "day_n": 3,
+        "users": 40149,
+        "share_of_returning_pct": 16.84,
+        "share_of_total_pct": 4.015
+      },
+      {
+        "day_n": 4,
+        "users": 39323,
+        "share_of_returning_pct": 16.5,
+        "share_of_total_pct": 3.932
+      },
+      {
+        "day_n": 5,
+        "users": 39536,
+        "share_of_returning_pct": 16.59,
+        "share_of_total_pct": 3.954
+      },
+      {
+        "day_n": 6,
+        "users": 39598,
+        "share_of_returning_pct": 16.61,
+        "share_of_total_pct": 3.96
+      },
+      {
+        "day_n": 7,
+        "users": 19703,
+        "share_of_returning_pct": 8.27,
+        "share_of_total_pct": 1.97
+      }
+    ]
+  },
+  "engagement": {
+    "total_users": 1000000,
+    "single_login_users": 761622,
+    "single_login_pct": 76.16,
+    "returning_users": 238378,
+    "returning_pct": 23.84,
+    "mean_logins": 9.6,
+    "std_logins": 47.07,
+    "median_logins": 1.0,
+    "p75_logins": 1.0,
+    "p90_logins": 9.0,
+    "p99_logins": 245.0,
+    "max_logins": 1929,
+    "avg_gap_days": 4.0,
+    "median_gap_days": 3.99,
+    "total_logins": 9601013,
+    "top1_pct_logins": 3957470,
+    "top1_pct_share": 41.22,
+    "top5_pct_logins": 7652097,
+    "top5_pct_share": 79.7,
+    "top10_pct_logins": 8149526,
+    "top10_pct_share": 84.88,
+    "tiers": [
+      {
+        "engagement_tier": "100_plus_power",
+        "users": 26147,
+        "user_share_pct": 2.6147,
+        "total_logins": 6559744.0,
+        "login_share_pct": 68.3234571185353,
+        "avg_logins": 250.9,
+        "median_lifespan_days": 816.7
+      },
+      {
+        "engagement_tier": "10_to_99_core",
+        "users": 56643,
+        "user_share_pct": 5.6643,
+        "total_logins": 1434892.0,
+        "login_share_pct": 14.94521463516402,
+        "avg_logins": 25.3,
+        "median_lifespan_days": 42.3
+      },
+      {
+        "engagement_tier": "1_day_only",
+        "users": 761622,
+        "user_share_pct": 76.1622,
+        "total_logins": 761622.0,
+        "login_share_pct": 7.9327254322017895,
+        "avg_logins": 1.0,
+        "median_lifespan_days": 0.0
+      },
+      {
+        "engagement_tier": "2_to_9_casual",
+        "users": 155588,
+        "user_share_pct": 15.5588,
+        "total_logins": 844755.0,
+        "login_share_pct": 8.798602814098887,
+        "avg_logins": 5.4,
+        "median_lifespan_days": 17.2
+      }
+    ]
+  },
+  "stability": {
+    "yearly_2013_2020": [
+      {
+        "reg_year": 2013,
+        "cohort_users": 7932,
+        "classic_d1_pct": 1.94,
+        "classic_d7_pct": 5.98,
+        "classic_d30_pct": 3.04,
+        "rolling_d1_pct": 22.79,
+        "rolling_d7_pct": 20.73
+      },
+      {
+        "reg_year": 2014,
+        "cohort_users": 14455,
+        "classic_d1_pct": 2.12,
+        "classic_d7_pct": 6.03,
+        "classic_d30_pct": 3.0,
+        "rolling_d1_pct": 24.53,
+        "rolling_d7_pct": 21.97
+      },
+      {
+        "reg_year": 2015,
+        "cohort_users": 26344,
+        "classic_d1_pct": 2.1,
+        "classic_d7_pct": 5.87,
+        "classic_d30_pct": 2.8,
+        "rolling_d1_pct": 23.97,
+        "rolling_d7_pct": 21.61
+      },
+      {
+        "reg_year": 2016,
+        "cohort_users": 48187,
+        "classic_d1_pct": 1.92,
+        "classic_d7_pct": 5.91,
+        "classic_d30_pct": 2.77,
+        "rolling_d1_pct": 24.18,
+        "rolling_d7_pct": 21.84
+      },
+      {
+        "reg_year": 2017,
+        "cohort_users": 87645,
+        "classic_d1_pct": 1.99,
+        "classic_d7_pct": 5.91,
+        "classic_d30_pct": 2.94,
+        "rolling_d1_pct": 23.94,
+        "rolling_d7_pct": 21.61
+      },
+      {
+        "reg_year": 2018,
+        "cohort_users": 159729,
+        "classic_d1_pct": 2.04,
+        "classic_d7_pct": 5.91,
+        "classic_d30_pct": 2.83,
+        "rolling_d1_pct": 24.04,
+        "rolling_d7_pct": 21.68
+      },
+      {
+        "reg_year": 2019,
+        "cohort_users": 291102,
+        "classic_d1_pct": 2.0,
+        "classic_d7_pct": 5.93,
+        "classic_d30_pct": 2.79,
+        "rolling_d1_pct": 23.98,
+        "rolling_d7_pct": 21.66
+      },
+      {
+        "reg_year": 2020,
+        "cohort_users": 354963,
+        "classic_d1_pct": 2.01,
+        "classic_d7_pct": 5.8,
+        "classic_d30_pct": 2.84,
+        "rolling_d1_pct": 23.61,
+        "rolling_d7_pct": 21.38
+      }
+    ],
+    "weekday_vs_weekend_2018_2020": [
+      {
+        "day_type": "Weekday",
+        "users": 568268,
+        "classic_d1_pct": 2.009,
+        "classic_d7_pct": 5.867,
+        "rolling_d1_pct": 23.979
+      },
+      {
+        "day_type": "Weekend",
+        "users": 226671,
+        "classic_d1_pct": 2.037,
+        "classic_d7_pct": 5.877,
+        "rolling_d1_pct": 24.026
+      }
+    ]
+  },
+  "monthly_activity": [
+    {
+      "ym": "2019-01",
+      "year_num": 2019,
+      "days_observed": 31,
+      "is_partial_month": false,
+      "new_regs": 18510,
+      "avg_dau": 5758.3,
+      "max_dau": 5937,
+      "mau": 38610,
+      "stickiness_pct": 14.91,
+      "monthly_logins": 178506,
+      "cohort_d1_pct": 1.97,
+      "cohort_d7_pct": 6.14,
+      "cohort_rolling_d1_pct": 24.48
+    },
+    {
+      "ym": "2019-02",
+      "year_num": 2019,
+      "days_observed": 28,
+      "is_partial_month": false,
+      "new_regs": 17549,
+      "avg_dau": 6027.6,
+      "max_dau": 6289,
+      "mau": 38744,
+      "stickiness_pct": 15.56,
+      "monthly_logins": 168772,
+      "cohort_d1_pct": 1.99,
+      "cohort_d7_pct": 6.13,
+      "cohort_rolling_d1_pct": 24.23
+    },
+    {
+      "ym": "2019-03",
+      "year_num": 2019,
+      "days_observed": 31,
+      "is_partial_month": false,
+      "new_regs": 20396,
+      "avg_dau": 6317.2,
+      "max_dau": 6519,
+      "mau": 42578,
+      "stickiness_pct": 14.84,
+      "monthly_logins": 195833,
+      "cohort_d1_pct": 1.97,
+      "cohort_d7_pct": 5.75,
+      "cohort_rolling_d1_pct": 23.76
+    },
+    {
+      "ym": "2019-04",
+      "year_num": 2019,
+      "days_observed": 30,
+      "is_partial_month": false,
+      "new_regs": 20752,
+      "avg_dau": 6638.6,
+      "max_dau": 6857,
+      "mau": 44057,
+      "stickiness_pct": 15.07,
+      "monthly_logins": 199159,
+      "cohort_d1_pct": 1.93,
+      "cohort_d7_pct": 5.92,
+      "cohort_rolling_d1_pct": 23.78
+    },
+    {
+      "ym": "2019-05",
+      "year_num": 2019,
+      "days_observed": 31,
+      "is_partial_month": false,
+      "new_regs": 22548,
+      "avg_dau": 6989.6,
+      "max_dau": 7267,
+      "mau": 46973,
+      "stickiness_pct": 14.88,
+      "monthly_logins": 216677,
+      "cohort_d1_pct": 1.97,
+      "cohort_d7_pct": 6.02,
+      "cohort_rolling_d1_pct": 24.17
+    },
+    {
+      "ym": "2019-06",
+      "year_num": 2019,
+      "days_observed": 30,
+      "is_partial_month": false,
+      "new_regs": 22942,
+      "avg_dau": 7365.6,
+      "max_dau": 7653,
+      "mau": 48746,
+      "stickiness_pct": 15.11,
+      "monthly_logins": 220969,
+      "cohort_d1_pct": 2.04,
+      "cohort_d7_pct": 5.82,
+      "cohort_rolling_d1_pct": 24.11
+    },
+    {
+      "ym": "2019-07",
+      "year_num": 2019,
+      "days_observed": 31,
+      "is_partial_month": false,
+      "new_regs": 24926,
+      "avg_dau": 7757.4,
+      "max_dau": 8040,
+      "mau": 52071,
+      "stickiness_pct": 14.9,
+      "monthly_logins": 240478,
+      "cohort_d1_pct": 2.0,
+      "cohort_d7_pct": 5.85,
+      "cohort_rolling_d1_pct": 24.04
+    },
+    {
+      "ym": "2019-08",
+      "year_num": 2019,
+      "days_observed": 31,
+      "is_partial_month": false,
+      "new_regs": 26230,
+      "avg_dau": 8126.9,
+      "max_dau": 8409,
+      "mau": 54735,
+      "stickiness_pct": 14.85,
+      "monthly_logins": 251935,
+      "cohort_d1_pct": 2.15,
+      "cohort_d7_pct": 5.91,
+      "cohort_rolling_d1_pct": 23.64
+    },
+    {
+      "ym": "2019-09",
+      "year_num": 2019,
+      "days_observed": 30,
+      "is_partial_month": false,
+      "new_regs": 26689,
+      "avg_dau": 8550.0,
+      "max_dau": 8767,
+      "mau": 56651,
+      "stickiness_pct": 15.09,
+      "monthly_logins": 256501,
+      "cohort_d1_pct": 1.95,
+      "cohort_d7_pct": 6.1,
+      "cohort_rolling_d1_pct": 23.96
+    },
+    {
+      "ym": "2019-10",
+      "year_num": 2019,
+      "days_observed": 31,
+      "is_partial_month": false,
+      "new_regs": 28998,
+      "avg_dau": 8978.8,
+      "max_dau": 9272,
+      "mau": 60441,
+      "stickiness_pct": 14.86,
+      "monthly_logins": 278344,
+      "cohort_d1_pct": 2.05,
+      "cohort_d7_pct": 5.65,
+      "cohort_rolling_d1_pct": 23.81
+    },
+    {
+      "ym": "2019-11",
+      "year_num": 2019,
+      "days_observed": 30,
+      "is_partial_month": false,
+      "new_regs": 29505,
+      "avg_dau": 9470.8,
+      "max_dau": 9782,
+      "mau": 62690,
+      "stickiness_pct": 15.11,
+      "monthly_logins": 284125,
+      "cohort_d1_pct": 2.03,
+      "cohort_d7_pct": 6.0,
+      "cohort_rolling_d1_pct": 23.97
+    },
+    {
+      "ym": "2019-12",
+      "year_num": 2019,
+      "days_observed": 31,
+      "is_partial_month": false,
+      "new_regs": 32057,
+      "avg_dau": 9947.6,
+      "max_dau": 10297,
+      "mau": 66947,
+      "stickiness_pct": 14.86,
+      "monthly_logins": 308375,
+      "cohort_d1_pct": 1.97,
+      "cohort_d7_pct": 5.97,
+      "cohort_rolling_d1_pct": 24.04
+    },
+    {
+      "ym": "2020-01",
+      "year_num": 2020,
+      "days_observed": 31,
+      "is_partial_month": false,
+      "new_regs": 33733,
+      "avg_dau": 10453.1,
+      "max_dau": 10789,
+      "mau": 70416,
+      "stickiness_pct": 14.84,
+      "monthly_logins": 324046,
+      "cohort_d1_pct": 2.04,
+      "cohort_d7_pct": 5.68,
+      "cohort_rolling_d1_pct": 23.66
+    },
+    {
+      "ym": "2020-02",
+      "year_num": 2020,
+      "days_observed": 29,
+      "is_partial_month": false,
+      "new_regs": 33152,
+      "avg_dau": 10966.9,
+      "max_dau": 11331,
+      "mau": 71622,
+      "stickiness_pct": 15.31,
+      "monthly_logins": 318041,
+      "cohort_d1_pct": 2.01,
+      "cohort_d7_pct": 5.58,
+      "cohort_rolling_d1_pct": 23.56
+    },
+    {
+      "ym": "2020-03",
+      "year_num": 2020,
+      "days_observed": 31,
+      "is_partial_month": false,
+      "new_regs": 37231,
+      "avg_dau": 11550.7,
+      "max_dau": 11959,
+      "mau": 77636,
+      "stickiness_pct": 14.88,
+      "monthly_logins": 358073,
+      "cohort_d1_pct": 1.96,
+      "cohort_d7_pct": 5.83,
+      "cohort_rolling_d1_pct": 23.83
+    },
+    {
+      "ym": "2020-04",
+      "year_num": 2020,
+      "days_observed": 30,
+      "is_partial_month": false,
+      "new_regs": 37884,
+      "avg_dau": 12161.0,
+      "max_dau": 12530,
+      "mau": 80435,
+      "stickiness_pct": 15.12,
+      "monthly_logins": 364830,
+      "cohort_d1_pct": 2.13,
+      "cohort_d7_pct": 5.89,
+      "cohort_rolling_d1_pct": 24.37
+    },
+    {
+      "ym": "2020-05",
+      "year_num": 2020,
+      "days_observed": 31,
+      "is_partial_month": false,
+      "new_regs": 41159,
+      "avg_dau": 12776.5,
+      "max_dau": 13135,
+      "mau": 85978,
+      "stickiness_pct": 14.86,
+      "monthly_logins": 396071,
+      "cohort_d1_pct": 1.9,
+      "cohort_d7_pct": 5.85,
+      "cohort_rolling_d1_pct": 24.06
+    },
+    {
+      "ym": "2020-06",
+      "year_num": 2020,
+      "days_observed": 30,
+      "is_partial_month": false,
+      "new_regs": 41880,
+      "avg_dau": 13450.2,
+      "max_dau": 13817,
+      "mau": 89058,
+      "stickiness_pct": 15.1,
+      "monthly_logins": 403505,
+      "cohort_d1_pct": 1.95,
+      "cohort_d7_pct": 5.72,
+      "cohort_rolling_d1_pct": 23.93
+    },
+    {
+      "ym": "2020-07",
+      "year_num": 2020,
+      "days_observed": 31,
+      "is_partial_month": false,
+      "new_regs": 45502,
+      "avg_dau": 14174.0,
+      "max_dau": 14655,
+      "mau": 95030,
+      "stickiness_pct": 14.92,
+      "monthly_logins": 439393,
+      "cohort_d1_pct": 2.03,
+      "cohort_d7_pct": 5.82,
+      "cohort_rolling_d1_pct": 24.0
+    },
+    {
+      "ym": "2020-08",
+      "year_num": 2020,
+      "days_observed": 31,
+      "is_partial_month": false,
+      "new_regs": 47882,
+      "avg_dau": 14892.7,
+      "max_dau": 15391,
+      "mau": 100036,
+      "stickiness_pct": 14.89,
+      "monthly_logins": 461673,
+      "cohort_d1_pct": 2.02,
+      "cohort_d7_pct": 5.99,
+      "cohort_rolling_d1_pct": 24.02
+    },
+    {
+      "ym": "2020-09",
+      "year_num": 2020,
+      "days_observed": 23,
+      "is_partial_month": true,
+      "new_regs": 36540,
+      "avg_dau": 15297.6,
+      "max_dau": 15948,
+      "mau": 91383,
+      "stickiness_pct": 16.74,
+      "monthly_logins": 351845,
+      "cohort_d1_pct": 2.06,
+      "cohort_d7_pct": 5.76,
+      "cohort_rolling_d1_pct": 20.58
+    }
+  ]
+}

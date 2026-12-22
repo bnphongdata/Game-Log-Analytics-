@@ -1,0 +1,6 @@
+/// Folder path containing Gold summary CSVs
+expression DataFolder = "D:\Data Analyst\Game Log Analytics Dataset\bi\powerbi_project\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 12fa2464-188b-5ca7-8b01-d50dd95ea6e3
+
+	annotation PBI_ResultType = Text
+

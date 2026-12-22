@@ -1,0 +1,5 @@
+tier_code,tier_name,sort_order,users,user_share_pct,total_logins,login_share_pct,avg_logins,median_lifespan_days
+1_day_only,1 ngày (Chỉ D0),1,761622,76.1622,761622,7.9327,1.0,0.0
+2_to_9_casual,2 - 9 ngày (Ngắn hạn),2,155588,15.5588,844755,8.7986,5.4,17.2
+10_to_99_core,10 - 99 ngày (Trung bình),3,56643,5.6643,1434892,14.9452,25.3,42.3
+100_plus_power,100+ ngày (Chơi dài ngày),4,26147,2.6147,6559744,68.3235,250.9,816.7

@@ -1,0 +1,658 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "dim_month.ym": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_month",
+			          "ConceptualProperty": "ym"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tháng": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_month.period_status": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_month",
+			          "ConceptualProperty": "period_status"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Kỳ dữ liệu": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Kỳ": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_month.year_num": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_month",
+			          "ConceptualProperty": "year_num"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Năm": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_monthly_activity.peak_mau": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_monthly_activity",
+			          "ConceptualProperty": "Peak MAU"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "MAU": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "MAU CAO NHẤT": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_monthly_activity.monthly_new_regs": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_monthly_activity",
+			          "ConceptualProperty": "Monthly New Regs"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Đăng ký mới": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_monthly_activity.avg_daily_dau": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_monthly_activity",
+			          "ConceptualProperty": "Avg Daily DAU"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "DAU TB": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_monthly_activity.stickiness_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_monthly_activity",
+			          "ConceptualProperty": "Stickiness %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Stickiness": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "STICKINESS (DAU / MAU)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_monthly_activity.monthly_cohort_d7_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_monthly_activity",
+			          "ConceptualProperty": "Monthly Cohort D7 %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "D7": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_monthly_activity.monthly_rolling_d1_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_monthly_activity",
+			          "ConceptualProperty": "Monthly Rolling D1+ %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rolling D1+": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_engagement_tiers.tier_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_engagement_tiers",
+			          "ConceptualProperty": "tier_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Nhóm": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Nhóm gắn kết": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_engagement_tiers.user_share_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_engagement_tiers",
+			          "ConceptualProperty": "User Share %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% Người chơi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "% User": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_engagement_tiers.login_share_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_engagement_tiers",
+			          "ConceptualProperty": "Login Share %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% Lượt đăng nhập": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "% Lưu lượng": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_engagement_tiers.total_logins": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_engagement_tiers",
+			          "ConceptualProperty": "Total Logins"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "TỔNG LƯỢT ĐĂNG NHẬP": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Lượt ĐN": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_engagement_tiers.total_players": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_engagement_tiers",
+			          "ConceptualProperty": "Total Players"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "TỔNG NGƯỜI CHƠI": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Người chơi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_engagement_tiers.avg_logins_per_player": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_engagement_tiers",
+			          "ConceptualProperty": "Avg Logins per Player"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "TB phiên": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_engagement_tiers.day0_churn_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_engagement_tiers",
+			          "ConceptualProperty": "Day-0 Churn %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "RỜI BỎ NGÀY 0": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_engagement_tiers.avg_return_gap_days": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_engagement_tiers",
+			          "ConceptualProperty": "Avg Return Gap (Days)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "NHỊP QUAY LẠI (NGÀY)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_retention_curve.day_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_retention_curve",
+			          "ConceptualProperty": "day_label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ngày": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_retention_curve.first_return_d1d10_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_retention_curve",
+			          "ConceptualProperty": "First Return D1-D10 %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tỷ trọng quay lại": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_retention_curve.day_n": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_retention_curve",
+			          "ConceptualProperty": "day_n"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ngày": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_retention_curve.classic_retention_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_retention_curve",
+			          "ConceptualProperty": "Classic Retention %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Classic Retention": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_retention_curve.classic_d6_peak_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_retention_curve",
+			          "ConceptualProperty": "Classic D6 Peak %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "CLASSIC D1 / D6": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_retention_curve.rolling_d1_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_retention_curve",
+			          "ConceptualProperty": "Rolling D1+ %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ROLLING RETENTION D1+": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_yearly_cohort.reg_year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_yearly_cohort",
+			          "ConceptualProperty": "reg_year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Năm": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_yearly_cohort.yearly_rolling_d1_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_yearly_cohort",
+			          "ConceptualProperty": "Yearly Rolling D1+ %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rolling D1+": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_yearly_cohort.yearly_classic_d7_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_yearly_cohort",
+			          "ConceptualProperty": "Yearly Classic D7 %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Classic D7": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_yearly_cohort.yearly_classic_d1_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_yearly_cohort",
+			          "ConceptualProperty": "Yearly Classic D1 %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Classic D1": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

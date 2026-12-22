@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "GamelyticsGameLog"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "76c930fb-c463-5044-88c9-fbc04c7f9e46"
+  }
+}

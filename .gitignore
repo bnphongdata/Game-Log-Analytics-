@@ -1,0 +1,21 @@
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Raw datasets (>100 MB exceeds GitHub limit) & local scratch
+*.csv
+!bi/powerbi_project/data/*.csv
+data/raw/
+data/processed/
+.pbi/
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
+reports/outputs/recon*.json
+reports/outputs/reconciliation*.json
+reports/outputs/run_manifest.json

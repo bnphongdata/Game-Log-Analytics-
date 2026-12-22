@@ -1,0 +1,49 @@
+/// Monthly period dimension (2019-01 to 2020-09)
+table dim_month
+	lineageTag: c0bb63ff-28fb-5b4a-9305-652002dc27d7
+
+	column month_sk
+		dataType: int64
+		isHidden
+		isUnique
+		isKey
+		isNullable: false
+		lineageTag: 629698f1-9616-5be2-a207-5fea29bc3131
+		summarizeBy: none
+		sourceColumn: month_sk
+
+	column ym
+		dataType: string
+		lineageTag: a8307050-3f40-5bb1-962c-3d48d7f1ebbb
+		summarizeBy: none
+		sourceColumn: ym
+		sortByColumn: month_sk
+
+	column year_num
+		dataType: int64
+		lineageTag: a6460515-fea5-5f7c-a152-56e141dae972
+		summarizeBy: none
+		sourceColumn: year_num
+
+	column period_status
+		dataType: string
+		lineageTag: ff398f6f-4bf6-522b-b813-a439f09a6432
+		summarizeBy: none
+		sourceColumn: period_status
+
+	column days_observed
+		dataType: int64
+		lineageTag: ccaf3632-1292-5eef-9df8-28a85e068f87
+		summarizeBy: none
+		sourceColumn: days_observed
+
+	partition dim_month = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_month.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(PromotedHeaders, {{"month_sk", Int64.Type}, {"ym", type text}, {"year_num", Int64.Type}, {"period_status", type text}, {"days_observed", Int64.Type}}, "en-US")
+				in
+				    Typed
+

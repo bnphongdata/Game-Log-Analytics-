@@ -1,0 +1,96 @@
+/// Maturity-windowed Classic Retention (D1..D35) and First Return Day distribution
+table fact_retention_curve
+	lineageTag: b1bd5ea3-9ba5-52b9-98ab-74a834b557fc
+
+	measure 'Classic Retention %' = DIVIDE(AVERAGE('fact_retention_curve'[classic_retention_pct]), 100, 0)
+		formatString: 0.00%
+		displayFolder: 01 Retention Curve
+		lineageTag: 8c1af66a-b19e-5349-b0a1-d036bdd93250
+
+	measure 'First Return D1-D10 %' = IF(MAX('fact_retention_curve'[day_n]) <= 10, DIVIDE(SUM('fact_retention_curve'[first_return_share_pct]), 100, 0), BLANK())
+		formatString: 0.0%
+		displayFolder: 01 Retention Curve
+		lineageTag: 1af33d15-25fe-5a43-a3ed-984cf2f46a98
+
+	measure 'Classic D1 %' = CALCULATE(DIVIDE(MAX('fact_retention_curve'[classic_retention_pct]), 100, 0), 'fact_retention_curve'[day_n] = 1)
+		formatString: 0.00%
+		displayFolder: 02 Retention Milestones
+		lineageTag: e5471db6-970a-55cb-9251-b021eab4aec9
+
+	measure 'Classic D6 Peak %' = CALCULATE(DIVIDE(MAX('fact_retention_curve'[classic_retention_pct]), 100, 0), 'fact_retention_curve'[day_n] = 6)
+		formatString: 0.00%
+		displayFolder: 02 Retention Milestones
+		lineageTag: c6c0e3fd-dae3-53a3-836c-222ee0702977
+
+	measure 'Classic D7 %' = CALCULATE(DIVIDE(MAX('fact_retention_curve'[classic_retention_pct]), 100, 0), 'fact_retention_curve'[day_n] = 7)
+		formatString: 0.00%
+		displayFolder: 02 Retention Milestones
+		lineageTag: cc86612b-1d1b-519d-9460-8ce85ba3dde4
+
+	measure 'Rolling D1+ %' = CALCULATE(DIVIDE(MAX('fact_retention_curve'[rolling_retention_pct]), 100, 0), 'fact_retention_curve'[day_n] = 1)
+		formatString: 0.00%
+		displayFolder: 02 Retention Milestones
+		lineageTag: eb498f14-1a12-5e13-aa91-66d19b3a0b4e
+
+	column day_n
+		dataType: int64
+		isUnique
+		isKey
+		isNullable: false
+		lineageTag: e23484f3-9d64-5fd7-8f0b-9c63784a8edd
+		summarizeBy: none
+		sourceColumn: day_n
+
+	column day_label
+		dataType: string
+		lineageTag: eb36a2d4-0fed-544f-b27c-f475baeea096
+		summarizeBy: none
+		sourceColumn: day_label
+		sortByColumn: day_n
+
+	column eligible_users
+		dataType: int64
+		lineageTag: 08745b7b-3a54-5f1c-a617-9b943cb5e322
+		summarizeBy: none
+		sourceColumn: eligible_users
+
+	column retained_users
+		dataType: int64
+		lineageTag: ff50aa8d-de8a-5d43-9744-acf5039ec256
+		summarizeBy: none
+		sourceColumn: retained_users
+
+	column classic_retention_pct
+		dataType: double
+		lineageTag: e3000bf7-b0a5-537c-a1a0-83f4b026f4ec
+		summarizeBy: none
+		sourceColumn: classic_retention_pct
+
+	column rolling_retention_pct
+		dataType: double
+		lineageTag: bfa989bd-4fae-564b-ad81-7dd28b7c54c8
+		summarizeBy: none
+		sourceColumn: rolling_retention_pct
+
+	column first_return_users
+		dataType: int64
+		lineageTag: 26a5f7df-5e1f-55df-8f91-44d12670fbd6
+		summarizeBy: none
+		sourceColumn: first_return_users
+
+	column first_return_share_pct
+		dataType: double
+		lineageTag: 886e7b48-7be0-58c3-984d-1de319504bf2
+		summarizeBy: none
+		sourceColumn: first_return_share_pct
+
+	partition fact_retention_curve = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fact_retention_curve.csv"), [Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(PromotedHeaders, {{"day_n", Int64.Type}, {"day_label", type text}, {"eligible_users", Int64.Type}, {"retained_users", Int64.Type}, {"classic_retention_pct", type number}, {"rolling_retention_pct", type number}, {"first_return_users", Int64.Type}, {"first_return_share_pct", type number}}, "en-US")
+				in
+				    Typed
+
