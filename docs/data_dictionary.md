@@ -31,6 +31,7 @@ Thư mục dữ liệu gốc gồm 3 tệp CSV phân tách bằng dấu `;`, tro
 - `first_return_day`: Ngày đăng nhập tiếp theo sớm nhất sau Ngày 0 (`MIN(day_n)` với `day_n >= 1`).
 - `engagement_tier`: Phân nhóm theo tổng số ngày đăng nhập (`1_day_only`, `2_to_9_casual`, `10_to_99_core`, `100_plus_power`).
 - `is_partial_month`: Cờ tính động so sánh `days_observed` với tổng số ngày thực tế của tháng theo lịch (xử lý cả năm nhuận `2020-02` = 29 ngày; đánh dấu `2020-09` = 23/30 ngày).
+- **Cửa sổ độ chín (Maturity Window) cho Rolling D1+:** Vì `first_return_day` trong dữ liệu này có thể lên tới D7, mọi chỉ số `Rolling D1+` đều lọc `reg_date <= max_date - INTERVAL 7 DAY` để tránh *right-censoring* (tránh làm tụt ảo tháng `2020-09` và năm `2020`).
 - **Đề xuất mở rộng tracking:** Cần bổ sung `platform` (`iOS`/`Android`), `country`, `media_source` (`Organic`/`Paid`), `session_duration` và `level_reached` để giải thích nguyên nhân `76,16%` người chơi rời bỏ sau Ngày 0.
 
 ## 5. Dấu Hiệu Dữ Liệu Mô Phỏng (Synthetic Data Footprint)

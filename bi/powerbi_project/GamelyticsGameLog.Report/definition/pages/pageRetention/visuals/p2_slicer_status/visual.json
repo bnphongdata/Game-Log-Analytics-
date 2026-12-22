@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "p2_slicer_status",
   "position": {
     "x": 1074,
@@ -28,8 +28,8 @@
               },
               "queryRef": "dim_month.period_status",
               "nativeQueryRef": "Kỳ dữ liệu",
-              "active": true,
-              "displayName": "Kỳ dữ liệu"
+              "displayName": "Kỳ dữ liệu",
+              "active": true
             }
           ]
         }
@@ -104,6 +104,13 @@
                       "Value": "'#EDF4FC'"
                     }
                   }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
                 }
               }
             },

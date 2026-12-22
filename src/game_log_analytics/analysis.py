@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from math import sqrt
+from math import erfc, sqrt
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +19,21 @@ def wilson_ci(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     center = (p + z * z / (2.0 * n)) / denom
     half = (z * sqrt((p * (1.0 - p) + z * z / (4.0 * n)) / n)) / denom
     return (max(0.0, center - half) * 100.0, min(1.0, center + half) * 100.0)
+
+
+def two_proportion_ztest(k1: int, n1: int, k2: int, n2: int) -> dict[str, float]:
+    """Kiểm định hai tỷ lệ (two-proportion z-test, hai phía) cho nhóm A vs B."""
+    if n1 <= 0 or n2 <= 0:
+        return {"z_stat": 0.0, "p_value": 1.0, "diff_pp": 0.0}
+    p1 = k1 / n1
+    p2 = k2 / n2
+    pooled = (k1 + k2) / (n1 + n2)
+    se = sqrt(pooled * (1.0 - pooled) * (1.0 / n1 + 1.0 / n2))
+    if se == 0.0:
+        return {"z_stat": 0.0, "p_value": 1.0, "diff_pp": round((p1 - p2) * 100.0, 4)}
+    z = (p1 - p2) / se
+    p_val = erfc(abs(z) / sqrt(2.0))
+    return {"z_stat": round(z, 4), "p_value": round(p_val, 4), "diff_pp": round((p1 - p2) * 100.0, 4)}
 
 
 def _df_to_records(df: Any) -> list[dict[str, Any]]:
@@ -116,10 +131,11 @@ def run_analysis(data_dir: Path, outputs_dir: Path) -> dict[str, Any]:
         "orphan_auth_uids": int(audit_row[11]),
     }
 
-    # 2. Scope Check: ab_test.csv vs reg_data/auth_data (Anti-False-Join proof)
+    # 2. Scope Check: ab_test.csv vs reg_data/auth_data (Anti-False-Join proof + z-test + maturity window)
     ab_overlap_df = con.execute(
         f"""
-        WITH ab AS (
+        WITH max_b AS (SELECT MAX(auth_date) AS max_date FROM auth),
+        ab AS (
             SELECT
                 CAST(user_id AS BIGINT) AS uid,
                 CAST(revenue AS BIGINT) AS revenue,
@@ -134,14 +150,31 @@ def run_analysis(data_dir: Path, outputs_dir: Path) -> dict[str, Any]:
             MIN(u.reg_year) AS min_overlap_reg_year,
             MAX(u.reg_year) AS max_overlap_reg_year,
             ROUND(AVG(u.logins), 2) AS avg_logins,
-            ROUND(AVG(u.d1) * 100.0, 3) AS d1_pct,
-            ROUND(AVG(u.d7) * 100.0, 3) AS d7_pct
+            SUM(CASE WHEN u.uid IS NOT NULL AND u.reg_date <= b.max_date - INTERVAL 1 DAY THEN 1 ELSE 0 END) AS d1_eligible,
+            SUM(CASE WHEN u.uid IS NOT NULL AND u.reg_date <= b.max_date - INTERVAL 1 DAY THEN u.d1 ELSE 0 END) AS d1_retained,
+            ROUND(AVG(CASE WHEN u.reg_date <= b.max_date - INTERVAL 1 DAY THEN u.d1 END) * 100.0, 3) AS d1_pct,
+            SUM(CASE WHEN u.uid IS NOT NULL AND u.reg_date <= b.max_date - INTERVAL 7 DAY THEN 1 ELSE 0 END) AS d7_eligible,
+            SUM(CASE WHEN u.uid IS NOT NULL AND u.reg_date <= b.max_date - INTERVAL 7 DAY THEN u.d7 ELSE 0 END) AS d7_retained,
+            ROUND(AVG(CASE WHEN u.reg_date <= b.max_date - INTERVAL 7 DAY THEN u.d7 END) * 100.0, 3) AS d7_pct
         FROM ab
         LEFT JOIN user_activity u USING (uid)
+        CROSS JOIN max_b b
         GROUP BY ab.testgroup
         ORDER BY ab.testgroup
         """
     ).fetchdf()
+    ab_records = _df_to_records(ab_overlap_df)
+    ab_tests: dict[str, Any] = {}
+    if len(ab_records) == 2:
+        ga, gb = ab_records[0], ab_records[1]
+        ab_tests = {
+            "d1_a_vs_b": two_proportion_ztest(
+                int(ga["d1_retained"]), int(ga["d1_eligible"]), int(gb["d1_retained"]), int(gb["d1_eligible"])
+            ),
+            "d7_a_vs_b": two_proportion_ztest(
+                int(ga["d7_retained"]), int(ga["d7_eligible"]), int(gb["d7_retained"]), int(gb["d7_eligible"])
+            ),
+        }
     ab_total = con.execute(
         f"""
         WITH ab AS (SELECT CAST(user_id AS BIGINT) AS uid FROM read_csv('{ab_csv}', delim = ';', header = true))
@@ -157,7 +190,8 @@ def run_analysis(data_dir: Path, outputs_dir: Path) -> dict[str, Any]:
         "matched_uids": int(ab_total[1]),
         "unmatched_uids": int(ab_total[2]),
         "matched_pct": round(float(ab_total[1]) / float(ab_total[0]) * 100.0, 2),
-        "by_group": _df_to_records(ab_overlap_df),
+        "by_group": ab_records,
+        "proportion_tests": ab_tests,
     }
 
     # 3. Maturity-Windowed Classic & Rolling Retention (D0..D35)
@@ -191,8 +225,9 @@ def run_analysis(data_dir: Path, outputs_dir: Path) -> dict[str, Any]:
              days AS (SELECT UNNEST([1, 3, 6, 7, 14, 30]) AS day_n)
         SELECT
             d.day_n,
-            SUM(CASE WHEN u.reg_date <= b.max_date - d.day_n * INTERVAL 1 DAY THEN 1 ELSE 0 END) AS eligible_users,
-            SUM(CASE WHEN u.reg_date <= b.max_date - d.day_n * INTERVAL 1 DAY AND u.max_day >= d.day_n THEN 1 ELSE 0 END) AS rolling_users
+            -- Rolling retention can have first return up to D7, so enforce at least 7-day maturity
+            SUM(CASE WHEN u.reg_date <= b.max_date - GREATEST(d.day_n, 7) * INTERVAL 1 DAY THEN 1 ELSE 0 END) AS eligible_users,
+            SUM(CASE WHEN u.reg_date <= b.max_date - GREATEST(d.day_n, 7) * INTERVAL 1 DAY AND u.max_day >= d.day_n THEN 1 ELSE 0 END) AS rolling_users
         FROM days d
         CROSS JOIN max_b b
         CROSS JOIN user_activity u
@@ -338,11 +373,18 @@ def run_analysis(data_dir: Path, outputs_dir: Path) -> dict[str, Any]:
         WITH max_b AS (SELECT MAX(auth_date) AS max_date FROM auth)
         SELECT
             u.reg_year,
-            COUNT(*) AS cohort_users,
+            COUNT(*)::BIGINT AS cohort_users,
+            SUM(CASE WHEN u.reg_date <= b.max_date - INTERVAL 1 DAY THEN 1 ELSE 0 END)::BIGINT AS classic_d1_eligible,
+            SUM(CASE WHEN u.reg_date <= b.max_date - INTERVAL 1 DAY THEN u.d1 ELSE 0 END)::BIGINT AS classic_d1_retained,
+            SUM(CASE WHEN u.reg_date <= b.max_date - INTERVAL 7 DAY THEN 1 ELSE 0 END)::BIGINT AS classic_d7_eligible,
+            SUM(CASE WHEN u.reg_date <= b.max_date - INTERVAL 7 DAY THEN u.d7 ELSE 0 END)::BIGINT AS classic_d7_retained,
+            -- Enforce 7-day maturity for Rolling D1+ to prevent right-censoring on users registered 2020-09-17..22
+            SUM(CASE WHEN u.reg_date <= b.max_date - INTERVAL 7 DAY THEN 1 ELSE 0 END)::BIGINT AS rolling_d1_eligible,
+            SUM(CASE WHEN u.reg_date <= b.max_date - INTERVAL 7 DAY AND u.max_day >= 1 THEN 1 ELSE 0 END)::BIGINT AS rolling_d1_retained,
             ROUND(AVG(CASE WHEN u.reg_date <= b.max_date - INTERVAL 1 DAY THEN u.d1 END) * 100.0, 2) AS classic_d1_pct,
             ROUND(AVG(CASE WHEN u.reg_date <= b.max_date - INTERVAL 7 DAY THEN u.d7 END) * 100.0, 2) AS classic_d7_pct,
             ROUND(AVG(CASE WHEN u.reg_date <= b.max_date - INTERVAL 30 DAY THEN u.d30 END) * 100.0, 2) AS classic_d30_pct,
-            ROUND(AVG(CASE WHEN u.reg_date <= b.max_date - INTERVAL 1 DAY THEN CASE WHEN u.max_day >= 1 THEN 1.0 ELSE 0.0 END END) * 100.0, 2) AS rolling_d1_pct,
+            ROUND(AVG(CASE WHEN u.reg_date <= b.max_date - INTERVAL 7 DAY THEN CASE WHEN u.max_day >= 1 THEN 1.0 ELSE 0.0 END END) * 100.0, 2) AS rolling_d1_pct,
             ROUND(AVG(CASE WHEN u.reg_date <= b.max_date - INTERVAL 7 DAY THEN CASE WHEN u.max_day >= 7 THEN 1.0 ELSE 0.0 END END) * 100.0, 2) AS rolling_d7_pct
         FROM user_activity u
         CROSS JOIN max_b b
@@ -394,9 +436,14 @@ def run_analysis(data_dir: Path, outputs_dir: Path) -> dict[str, Any]:
             SELECT
                 STRFTIME(u.reg_date, '%Y-%m') AS ym,
                 COUNT(*)::BIGINT AS new_regs,
+                SUM(CASE WHEN u.reg_date <= b.max_date - INTERVAL 7 DAY THEN 1 ELSE 0 END)::BIGINT AS d7_eligible_users,
+                SUM(CASE WHEN u.reg_date <= b.max_date - INTERVAL 7 DAY THEN u.d7 ELSE 0 END)::BIGINT AS d7_retained_users,
+                SUM(CASE WHEN u.reg_date <= b.max_date - INTERVAL 7 DAY THEN 1 ELSE 0 END)::BIGINT AS rd1_eligible_users,
+                SUM(CASE WHEN u.reg_date <= b.max_date - INTERVAL 7 DAY AND u.max_day >= 1 THEN 1 ELSE 0 END)::BIGINT AS rd1_retained_users,
                 ROUND(AVG(CASE WHEN u.reg_date <= b.max_date - INTERVAL 1 DAY THEN u.d1 END) * 100.0, 2) AS cohort_d1_pct,
                 ROUND(AVG(CASE WHEN u.reg_date <= b.max_date - INTERVAL 7 DAY THEN u.d7 END) * 100.0, 2) AS cohort_d7_pct,
-                ROUND(AVG(CASE WHEN u.reg_date <= b.max_date - INTERVAL 1 DAY THEN CASE WHEN u.max_day >= 1 THEN 1.0 ELSE 0.0 END END) * 100.0, 2) AS cohort_rolling_d1_pct
+                -- Enforce 7-day maturity window for Rolling D1+ to avoid right-censoring in 2020-09
+                ROUND(AVG(CASE WHEN u.reg_date <= b.max_date - INTERVAL 7 DAY THEN CASE WHEN u.max_day >= 1 THEN 1.0 ELSE 0.0 END END) * 100.0, 2) AS cohort_rolling_d1_pct
             FROM user_activity u
             CROSS JOIN max_b b
             WHERE u.reg_date >= DATE '2019-01-01'
@@ -416,13 +463,17 @@ def run_analysis(data_dir: Path, outputs_dir: Path) -> dict[str, Any]:
             m.mau::BIGINT AS mau,
             ROUND(AVG(d.dau) * 100.0 / m.mau, 2) AS stickiness_pct,
             m.monthly_logins::BIGINT AS monthly_logins,
+            COALESCE(c.d7_eligible_users, 0)::BIGINT AS d7_eligible_users,
+            COALESCE(c.d7_retained_users, 0)::BIGINT AS d7_retained_users,
+            COALESCE(c.rd1_eligible_users, 0)::BIGINT AS rd1_eligible_users,
+            COALESCE(c.rd1_retained_users, 0)::BIGINT AS rd1_retained_users,
             c.cohort_d1_pct,
             c.cohort_d7_pct,
             c.cohort_rolling_d1_pct
         FROM mau m
         JOIN daily d USING (ym)
         LEFT JOIN cohort_m c USING (ym)
-        GROUP BY m.ym, year_num, c.new_regs, m.mau, m.monthly_logins, c.cohort_d1_pct, c.cohort_d7_pct, c.cohort_rolling_d1_pct
+        GROUP BY m.ym, year_num, c.new_regs, m.mau, m.monthly_logins, c.d7_eligible_users, c.d7_retained_users, c.rd1_eligible_users, c.rd1_retained_users, c.cohort_d1_pct, c.cohort_d7_pct, c.cohort_rolling_d1_pct
         ORDER BY m.ym
         """
     ).fetchdf()

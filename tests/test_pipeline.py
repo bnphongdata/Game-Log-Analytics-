@@ -9,7 +9,7 @@ import duckdb
 import pandas as pd
 import pytest
 
-from game_log_analytics.analysis import wilson_ci
+from game_log_analytics.analysis import two_proportion_ztest, wilson_ci
 from game_log_analytics.powerbi import _parse_tmdl_symbols, _walk_bindings
 
 
@@ -95,6 +95,16 @@ def test_maturity_window_logic_synthetic() -> None:
     assert res == (2, 1, 1)
 
 
+def test_two_proportion_ztest() -> None:
+    # Hai nhóm tương đương -> p-value lớn
+    same = two_proportion_ztest(3699, 181982, 3637, 182573)
+    assert same["p_value"] > 0.05
+    # Khác biệt rất rõ -> p-value gần 0
+    diff = two_proportion_ztest(200, 1000, 100, 1000)
+    assert diff["p_value"] < 0.001
+    assert two_proportion_ztest(0, 0, 0, 0)["p_value"] == 1.0
+
+
 def test_metrics_summary_integrity() -> None:
     root = Path(__file__).resolve().parents[1]
     metrics_path = root / "reports" / "outputs" / "metrics_summary.json"
@@ -117,6 +127,9 @@ def test_metrics_summary_integrity() -> None:
 
     assert m["first_return"]["after_d7_count"] == 0
     assert m["first_return"]["d1_count"] + m["first_return"]["d2_7_count"] == m["first_return"]["returning_users"]
+    assert "proportion_tests" in m["ab_scope_check"]
+    assert m["ab_scope_check"]["proportion_tests"]["d1_a_vs_b"]["p_value"] > 0.05
+    assert m["ab_scope_check"]["proportion_tests"]["d7_a_vs_b"]["p_value"] > 0.05
 
 
 def test_sql_audit_reconciliation() -> None:
@@ -176,3 +189,14 @@ def test_powerbi_gold_and_bindings() -> None:
             assert c in valid_cols, f"Thiếu cột {c} trong {vf}"
         for m in msrs:
             assert m in valid_msrs, f"Thiếu measure {m} trong {vf}"
+
+    # Đảm bảo không còn measure dùng AVERAGE không trọng số trên cột phần trăm
+    tables_dir = pbi_dir / "GamelyticsGameLog.SemanticModel" / "definition" / "tables"
+    for tmdl in tables_dir.glob("*.tmdl"):
+        text = tmdl.read_text(encoding="utf-8")
+        assert "_pct])" not in text or "AVERAGE(" not in text or "cohort_rolling_d1_pct" not in text
+        for line in text.splitlines():
+            if line.strip().startswith("measure "):
+                assert "AVERAGE(" not in line or "avg_dau" in line or "mau" in line, (
+                    f"Phát hiện AVERAGE không trọng số trong {tmdl.name}: {line}"
+                )

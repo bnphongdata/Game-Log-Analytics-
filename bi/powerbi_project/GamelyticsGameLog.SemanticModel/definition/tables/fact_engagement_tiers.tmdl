@@ -32,6 +32,7 @@ table fact_engagement_tiers
 		displayFolder: 01 Engagement Overview
 		lineageTag: 938e02c5-1ee7-5d14-97a8-5c1967d4b1bd
 
+	/// Global pre-aggregated inter-login gap (days) from DuckDB pipeline; static across table slicers by design.
 	measure 'Avg Return Gap (Days)' = 4.00
 		formatString: 0.00
 		displayFolder: 01 Engagement Overview
@@ -105,4 +106,3 @@ table fact_engagement_tiers
 				    Typed = Table.TransformColumnTypes(PromotedHeaders, {{"tier_code", type text}, {"tier_name", type text}, {"sort_order", Int64.Type}, {"users", Int64.Type}, {"user_share_pct", type number}, {"total_logins", Int64.Type}, {"login_share_pct", type number}, {"avg_logins", type number}, {"median_lifespan_days", type number}}, "en-US")
 				in
 				    Typed
-

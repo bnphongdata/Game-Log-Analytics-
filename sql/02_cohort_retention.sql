@@ -68,7 +68,8 @@ SELECT
     ROUND(AVG(CASE WHEN u.reg_date <= b.max_date - INTERVAL 1 DAY THEN d1 END) * 100, 2) AS classic_d1_pct,
     ROUND(AVG(CASE WHEN u.reg_date <= b.max_date - INTERVAL 7 DAY THEN d7 END) * 100, 2) AS classic_d7_pct,
     ROUND(AVG(CASE WHEN u.reg_date <= b.max_date - INTERVAL 30 DAY THEN d30 END) * 100, 2) AS classic_d30_pct,
-    ROUND(AVG(CASE WHEN u.reg_date <= b.max_date - INTERVAL 1 DAY THEN r_d1 END) * 100, 2) AS rolling_d1_pct,
+    -- Lọc đủ 7 ngày tuổi cho Rolling D1+ để tránh right-censoring (do ngày quay lại đầu tiên có thể tới D7)
+    ROUND(AVG(CASE WHEN u.reg_date <= b.max_date - INTERVAL 7 DAY THEN r_d1 END) * 100, 2) AS rolling_d1_pct,
     ROUND(AVG(CASE WHEN u.reg_date <= b.max_date - INTERVAL 7 DAY THEN r_d7 END) * 100, 2) AS rolling_d7_pct
 FROM u
 CROSS JOIN bounds b

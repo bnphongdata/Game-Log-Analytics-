@@ -46,4 +46,3 @@ table dim_month
 				    Typed = Table.TransformColumnTypes(PromotedHeaders, {{"month_sk", Int64.Type}, {"ym", type text}, {"year_num", Int64.Type}, {"period_status", type text}, {"days_observed", Int64.Type}}, "en-US")
 				in
 				    Typed
-

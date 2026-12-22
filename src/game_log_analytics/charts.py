@@ -131,8 +131,9 @@ def plot_retention_curve(summary: dict[str, Any], out_path: Path) -> None:
         v = b.get_height()
         ax2.text(b.get_x() + b.get_width() / 2, v + 0.4, f"{_fmt_vi(v, 1)}%", ha="center", fontsize=8.2, fontweight="bold", color=TEAL)
 
+    rd1 = summary["retention"]["rolling_milestones"]["d1"]["rolling_retention_pct"]
     fig.suptitle(
-        "Classic D1 (2,01%) thấp hơn đỉnh D6 (6,88%) do người chơi quay lại muộn — Rolling D1+ đạt 23,86%",
+        f"Classic D1 ({_fmt_vi(d1, 2)}%) thấp hơn đỉnh D6 ({_fmt_vi(d6, 2)}%) do người chơi quay lại muộn — Rolling D1+ đạt {_fmt_vi(rd1, 2)}%",
         fontsize=12.5,
         fontweight="bold",
         y=0.96,
@@ -210,8 +211,10 @@ def plot_first_return_and_tiers(summary: dict[str, Any], out_path: Path) -> None
         v = b.get_width()
         ax2.text(v + 1.2, b.get_y() + b.get_height() / 2, f"{_fmt_vi(v, 2)}%", va="center", fontsize=8.5, fontweight="bold", color=CRIMSON)
 
+    day0_pct = summary["engagement"]["single_login_pct"]
+    power_t = tier_map["100_plus_power"]
     fig.suptitle(
-        "76,16% người chơi rời bỏ sau Ngày 0; nhóm 100+ ngày (2,61% người chơi) tạo ra 68,32% tổng lượt đăng nhập",
+        f"{_fmt_vi(day0_pct, 2)}% người chơi rời bỏ sau Ngày 0; nhóm 100+ ngày ({_fmt_vi(power_t['user_share_pct'], 2)}% người chơi) tạo ra {_fmt_vi(power_t['login_share_pct'], 2)}% tổng lượt đăng nhập",
         fontsize=12.2,
         fontweight="bold",
         y=0.96,
@@ -300,8 +303,10 @@ def plot_monthly_growth_and_stickiness(summary: dict[str, Any], out_path: Path) 
     ax_bot.grid(axis="y", color=GRID_COLOR, linestyle="--", linewidth=0.7, zorder=0)
     _despine(ax_bot)
 
+    first_full = min(full_idx)
+    mult = mau_k[peak_full] / mau_k[first_full] if mau_k[first_full] > 0 else 0.0
     fig.suptitle(
-        "MAU tăng gấp 2,6 lần lên 100,0 nghìn (08/2020) nhờ mở rộng đăng ký mới, trong khi Stickiness giữ nguyên ~15%",
+        f"MAU tăng gấp {_fmt_vi(mult, 1)} lần lên {_fmt_vi(mau_k[peak_full], 1)} nghìn ({yms[peak_full]}) nhờ mở rộng đăng ký mới, Stickiness giữ quanh ~15%",
         fontsize=12.0,
         fontweight="bold",
         y=0.97,

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "p1_slicer_year",
   "position": {
     "x": 872,
@@ -28,8 +28,8 @@
               },
               "queryRef": "dim_month.year_num",
               "nativeQueryRef": "Năm",
-              "active": true,
-              "displayName": "Năm"
+              "displayName": "Năm",
+              "active": true
             }
           ]
         }
@@ -104,6 +104,13 @@
                       "Value": "'#EDF4FC'"
                     }
                   }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
                 }
               }
             },

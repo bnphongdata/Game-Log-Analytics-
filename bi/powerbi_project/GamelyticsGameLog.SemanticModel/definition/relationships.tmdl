@@ -1,4 +1,3 @@
 relationship fact_monthly_to_dim_month
 	fromColumn: fact_monthly_activity.month_sk
 	toColumn: dim_month.month_sk
-

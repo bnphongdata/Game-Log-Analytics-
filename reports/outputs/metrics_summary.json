@@ -27,7 +27,11 @@
         "min_overlap_reg_year": 1999,
         "max_overlap_reg_year": 2019,
         "avg_logins": 17.22,
+        "d1_eligible": 181982.0,
+        "d1_retained": 3700.0,
         "d1_pct": 2.033,
+        "d7_eligible": 181982.0,
+        "d7_retained": 10752.0,
         "d7_pct": 5.908
       },
       {
@@ -38,10 +42,26 @@
         "min_overlap_reg_year": 1998,
         "max_overlap_reg_year": 2019,
         "avg_logins": 17.34,
+        "d1_eligible": 182573.0,
+        "d1_retained": 3637.0,
         "d1_pct": 1.992,
+        "d7_eligible": 182573.0,
+        "d7_retained": 10847.0,
         "d7_pct": 5.941
       }
-    ]
+    ],
+    "proportion_tests": {
+      "d1_a_vs_b": {
+        "z_stat": 0.8833,
+        "p_value": 0.3771,
+        "diff_pp": 0.0411
+      },
+      "d7_a_vs_b": {
+        "z_stat": -0.4208,
+        "p_value": 0.6739,
+        "diff_pp": -0.0329
+      }
+    }
   },
   "retention": {
     "classic_milestones": {
@@ -97,27 +117,27 @@
     "rolling_milestones": {
       "d1": {
         "day_n": 1,
-        "eligible_users": 998952,
-        "rolling_users": 238378,
-        "rolling_retention_pct": 23.862808223017723,
-        "ci_low_pct": 23.779321023660692,
-        "ci_high_pct": 23.946496449550832
+        "eligible_users": 989145,
+        "rolling_users": 237338,
+        "rolling_retention_pct": 23.994257666975013,
+        "ci_low_pct": 23.910199306941276,
+        "ci_high_pct": 24.07851802625405
       },
       "d3": {
         "day_n": 3,
-        "eligible_users": 995673,
-        "rolling_users": 233221,
-        "rolling_retention_pct": 23.423453282352742,
-        "ci_low_pct": 23.34036593241383,
-        "ci_high_pct": 23.506745711806616
+        "eligible_users": 989145,
+        "rolling_users": 232555,
+        "rolling_retention_pct": 23.51070874340971,
+        "ci_low_pct": 23.42724001346562,
+        "ci_high_pct": 23.5943832285587
       },
       "d6": {
         "day_n": 6,
-        "eligible_users": 990773,
-        "rolling_users": 219341,
-        "rolling_retention_pct": 22.138370746881474,
-        "ci_low_pct": 22.05672588937971,
-        "ci_high_pct": 22.22023166360151
+        "eligible_users": 989145,
+        "rolling_users": 219272,
+        "rolling_retention_pct": 22.167831814344712,
+        "ci_low_pct": 22.08608083853552,
+        "ci_high_pct": 22.249798976136855
       },
       "d7": {
         "day_n": 7,
@@ -559,6 +579,12 @@
       {
         "reg_year": 2013,
         "cohort_users": 7932,
+        "classic_d1_eligible": 7932,
+        "classic_d1_retained": 154,
+        "classic_d7_eligible": 7932,
+        "classic_d7_retained": 474,
+        "rolling_d1_eligible": 7932,
+        "rolling_d1_retained": 1808,
         "classic_d1_pct": 1.94,
         "classic_d7_pct": 5.98,
         "classic_d30_pct": 3.04,
@@ -568,6 +594,12 @@
       {
         "reg_year": 2014,
         "cohort_users": 14455,
+        "classic_d1_eligible": 14455,
+        "classic_d1_retained": 307,
+        "classic_d7_eligible": 14455,
+        "classic_d7_retained": 871,
+        "rolling_d1_eligible": 14455,
+        "rolling_d1_retained": 3546,
         "classic_d1_pct": 2.12,
         "classic_d7_pct": 6.03,
         "classic_d30_pct": 3.0,
@@ -577,6 +609,12 @@
       {
         "reg_year": 2015,
         "cohort_users": 26344,
+        "classic_d1_eligible": 26344,
+        "classic_d1_retained": 553,
+        "classic_d7_eligible": 26344,
+        "classic_d7_retained": 1547,
+        "rolling_d1_eligible": 26344,
+        "rolling_d1_retained": 6314,
         "classic_d1_pct": 2.1,
         "classic_d7_pct": 5.87,
         "classic_d30_pct": 2.8,
@@ -586,6 +624,12 @@
       {
         "reg_year": 2016,
         "cohort_users": 48187,
+        "classic_d1_eligible": 48187,
+        "classic_d1_retained": 923,
+        "classic_d7_eligible": 48187,
+        "classic_d7_retained": 2848,
+        "rolling_d1_eligible": 48187,
+        "rolling_d1_retained": 11652,
         "classic_d1_pct": 1.92,
         "classic_d7_pct": 5.91,
         "classic_d30_pct": 2.77,
@@ -595,6 +639,12 @@
       {
         "reg_year": 2017,
         "cohort_users": 87645,
+        "classic_d1_eligible": 87645,
+        "classic_d1_retained": 1747,
+        "classic_d7_eligible": 87645,
+        "classic_d7_retained": 5184,
+        "rolling_d1_eligible": 87645,
+        "rolling_d1_retained": 20982,
         "classic_d1_pct": 1.99,
         "classic_d7_pct": 5.91,
         "classic_d30_pct": 2.94,
@@ -604,6 +654,12 @@
       {
         "reg_year": 2018,
         "cohort_users": 159729,
+        "classic_d1_eligible": 159729,
+        "classic_d1_retained": 3262,
+        "classic_d7_eligible": 159729,
+        "classic_d7_retained": 9438,
+        "rolling_d1_eligible": 159729,
+        "rolling_d1_retained": 38400,
         "classic_d1_pct": 2.04,
         "classic_d7_pct": 5.91,
         "classic_d30_pct": 2.83,
@@ -613,6 +669,12 @@
       {
         "reg_year": 2019,
         "cohort_users": 291102,
+        "classic_d1_eligible": 291102,
+        "classic_d1_retained": 5835,
+        "classic_d7_eligible": 291102,
+        "classic_d7_retained": 17259,
+        "rolling_d1_eligible": 291102,
+        "rolling_d1_retained": 69815,
         "classic_d1_pct": 2.0,
         "classic_d7_pct": 5.93,
         "classic_d30_pct": 2.79,
@@ -622,10 +684,16 @@
       {
         "reg_year": 2020,
         "cohort_users": 354963,
+        "classic_d1_eligible": 353915,
+        "classic_d1_retained": 7112,
+        "classic_d7_eligible": 344108,
+        "classic_d7_retained": 19965,
+        "rolling_d1_eligible": 344108,
+        "rolling_d1_retained": 82509,
         "classic_d1_pct": 2.01,
         "classic_d7_pct": 5.8,
         "classic_d30_pct": 2.84,
-        "rolling_d1_pct": 23.61,
+        "rolling_d1_pct": 23.98,
         "rolling_d7_pct": 21.38
       }
     ],
@@ -658,6 +726,10 @@
       "mau": 38610,
       "stickiness_pct": 14.91,
       "monthly_logins": 178506,
+      "d7_eligible_users": 18510,
+      "d7_retained_users": 1136,
+      "rd1_eligible_users": 18510,
+      "rd1_retained_users": 4531,
       "cohort_d1_pct": 1.97,
       "cohort_d7_pct": 6.14,
       "cohort_rolling_d1_pct": 24.48
@@ -673,6 +745,10 @@
       "mau": 38744,
       "stickiness_pct": 15.56,
       "monthly_logins": 168772,
+      "d7_eligible_users": 17549,
+      "d7_retained_users": 1076,
+      "rd1_eligible_users": 17549,
+      "rd1_retained_users": 4253,
       "cohort_d1_pct": 1.99,
       "cohort_d7_pct": 6.13,
       "cohort_rolling_d1_pct": 24.23
@@ -688,6 +764,10 @@
       "mau": 42578,
       "stickiness_pct": 14.84,
       "monthly_logins": 195833,
+      "d7_eligible_users": 20396,
+      "d7_retained_users": 1173,
+      "rd1_eligible_users": 20396,
+      "rd1_retained_users": 4847,
       "cohort_d1_pct": 1.97,
       "cohort_d7_pct": 5.75,
       "cohort_rolling_d1_pct": 23.76
@@ -703,6 +783,10 @@
       "mau": 44057,
       "stickiness_pct": 15.07,
       "monthly_logins": 199159,
+      "d7_eligible_users": 20752,
+      "d7_retained_users": 1228,
+      "rd1_eligible_users": 20752,
+      "rd1_retained_users": 4934,
       "cohort_d1_pct": 1.93,
       "cohort_d7_pct": 5.92,
       "cohort_rolling_d1_pct": 23.78
@@ -718,6 +802,10 @@
       "mau": 46973,
       "stickiness_pct": 14.88,
       "monthly_logins": 216677,
+      "d7_eligible_users": 22548,
+      "d7_retained_users": 1357,
+      "rd1_eligible_users": 22548,
+      "rd1_retained_users": 5450,
       "cohort_d1_pct": 1.97,
       "cohort_d7_pct": 6.02,
       "cohort_rolling_d1_pct": 24.17
@@ -733,6 +821,10 @@
       "mau": 48746,
       "stickiness_pct": 15.11,
       "monthly_logins": 220969,
+      "d7_eligible_users": 22942,
+      "d7_retained_users": 1335,
+      "rd1_eligible_users": 22942,
+      "rd1_retained_users": 5532,
       "cohort_d1_pct": 2.04,
       "cohort_d7_pct": 5.82,
       "cohort_rolling_d1_pct": 24.11
@@ -748,6 +840,10 @@
       "mau": 52071,
       "stickiness_pct": 14.9,
       "monthly_logins": 240478,
+      "d7_eligible_users": 24926,
+      "d7_retained_users": 1457,
+      "rd1_eligible_users": 24926,
+      "rd1_retained_users": 5993,
       "cohort_d1_pct": 2.0,
       "cohort_d7_pct": 5.85,
       "cohort_rolling_d1_pct": 24.04
@@ -763,6 +859,10 @@
       "mau": 54735,
       "stickiness_pct": 14.85,
       "monthly_logins": 251935,
+      "d7_eligible_users": 26230,
+      "d7_retained_users": 1549,
+      "rd1_eligible_users": 26230,
+      "rd1_retained_users": 6200,
       "cohort_d1_pct": 2.15,
       "cohort_d7_pct": 5.91,
       "cohort_rolling_d1_pct": 23.64
@@ -778,6 +878,10 @@
       "mau": 56651,
       "stickiness_pct": 15.09,
       "monthly_logins": 256501,
+      "d7_eligible_users": 26689,
+      "d7_retained_users": 1627,
+      "rd1_eligible_users": 26689,
+      "rd1_retained_users": 6395,
       "cohort_d1_pct": 1.95,
       "cohort_d7_pct": 6.1,
       "cohort_rolling_d1_pct": 23.96
@@ -793,6 +897,10 @@
       "mau": 60441,
       "stickiness_pct": 14.86,
       "monthly_logins": 278344,
+      "d7_eligible_users": 28998,
+      "d7_retained_users": 1638,
+      "rd1_eligible_users": 28998,
+      "rd1_retained_users": 6903,
       "cohort_d1_pct": 2.05,
       "cohort_d7_pct": 5.65,
       "cohort_rolling_d1_pct": 23.81
@@ -808,6 +916,10 @@
       "mau": 62690,
       "stickiness_pct": 15.11,
       "monthly_logins": 284125,
+      "d7_eligible_users": 29505,
+      "d7_retained_users": 1769,
+      "rd1_eligible_users": 29505,
+      "rd1_retained_users": 7071,
       "cohort_d1_pct": 2.03,
       "cohort_d7_pct": 6.0,
       "cohort_rolling_d1_pct": 23.97
@@ -823,6 +935,10 @@
       "mau": 66947,
       "stickiness_pct": 14.86,
       "monthly_logins": 308375,
+      "d7_eligible_users": 32057,
+      "d7_retained_users": 1914,
+      "rd1_eligible_users": 32057,
+      "rd1_retained_users": 7706,
       "cohort_d1_pct": 1.97,
       "cohort_d7_pct": 5.97,
       "cohort_rolling_d1_pct": 24.04
@@ -838,6 +954,10 @@
       "mau": 70416,
       "stickiness_pct": 14.84,
       "monthly_logins": 324046,
+      "d7_eligible_users": 33733,
+      "d7_retained_users": 1915,
+      "rd1_eligible_users": 33733,
+      "rd1_retained_users": 7980,
       "cohort_d1_pct": 2.04,
       "cohort_d7_pct": 5.68,
       "cohort_rolling_d1_pct": 23.66
@@ -853,6 +973,10 @@
       "mau": 71622,
       "stickiness_pct": 15.31,
       "monthly_logins": 318041,
+      "d7_eligible_users": 33152,
+      "d7_retained_users": 1849,
+      "rd1_eligible_users": 33152,
+      "rd1_retained_users": 7810,
       "cohort_d1_pct": 2.01,
       "cohort_d7_pct": 5.58,
       "cohort_rolling_d1_pct": 23.56
@@ -868,6 +992,10 @@
       "mau": 77636,
       "stickiness_pct": 14.88,
       "monthly_logins": 358073,
+      "d7_eligible_users": 37231,
+      "d7_retained_users": 2172,
+      "rd1_eligible_users": 37231,
+      "rd1_retained_users": 8873,
       "cohort_d1_pct": 1.96,
       "cohort_d7_pct": 5.83,
       "cohort_rolling_d1_pct": 23.83
@@ -883,6 +1011,10 @@
       "mau": 80435,
       "stickiness_pct": 15.12,
       "monthly_logins": 364830,
+      "d7_eligible_users": 37884,
+      "d7_retained_users": 2233,
+      "rd1_eligible_users": 37884,
+      "rd1_retained_users": 9232,
       "cohort_d1_pct": 2.13,
       "cohort_d7_pct": 5.89,
       "cohort_rolling_d1_pct": 24.37
@@ -898,6 +1030,10 @@
       "mau": 85978,
       "stickiness_pct": 14.86,
       "monthly_logins": 396071,
+      "d7_eligible_users": 41159,
+      "d7_retained_users": 2409,
+      "rd1_eligible_users": 41159,
+      "rd1_retained_users": 9904,
       "cohort_d1_pct": 1.9,
       "cohort_d7_pct": 5.85,
       "cohort_rolling_d1_pct": 24.06
@@ -913,6 +1049,10 @@
       "mau": 89058,
       "stickiness_pct": 15.1,
       "monthly_logins": 403505,
+      "d7_eligible_users": 41880,
+      "d7_retained_users": 2395,
+      "rd1_eligible_users": 41880,
+      "rd1_retained_users": 10023,
       "cohort_d1_pct": 1.95,
       "cohort_d7_pct": 5.72,
       "cohort_rolling_d1_pct": 23.93
@@ -928,6 +1068,10 @@
       "mau": 95030,
       "stickiness_pct": 14.92,
       "monthly_logins": 439393,
+      "d7_eligible_users": 45502,
+      "d7_retained_users": 2646,
+      "rd1_eligible_users": 45502,
+      "rd1_retained_users": 10922,
       "cohort_d1_pct": 2.03,
       "cohort_d7_pct": 5.82,
       "cohort_rolling_d1_pct": 24.0
@@ -943,6 +1087,10 @@
       "mau": 100036,
       "stickiness_pct": 14.89,
       "monthly_logins": 461673,
+      "d7_eligible_users": 47882,
+      "d7_retained_users": 2866,
+      "rd1_eligible_users": 47882,
+      "rd1_retained_users": 11501,
       "cohort_d1_pct": 2.02,
       "cohort_d7_pct": 5.99,
       "cohort_rolling_d1_pct": 24.02
@@ -958,9 +1106,13 @@
       "mau": 91383,
       "stickiness_pct": 16.74,
       "monthly_logins": 351845,
+      "d7_eligible_users": 25685,
+      "d7_retained_users": 1480,
+      "rd1_eligible_users": 25685,
+      "rd1_retained_users": 6264,
       "cohort_d1_pct": 2.06,
       "cohort_d7_pct": 5.76,
-      "cohort_rolling_d1_pct": 20.58
+      "cohort_rolling_d1_pct": 24.39
     }
   ]
 }

@@ -2,7 +2,7 @@
 table fact_retention_curve
 	lineageTag: b1bd5ea3-9ba5-52b9-98ab-74a834b557fc
 
-	measure 'Classic Retention %' = DIVIDE(AVERAGE('fact_retention_curve'[classic_retention_pct]), 100, 0)
+	measure 'Classic Retention %' = DIVIDE(SUM('fact_retention_curve'[retained_users]), SUM('fact_retention_curve'[eligible_users]), 0)
 		formatString: 0.00%
 		displayFolder: 01 Retention Curve
 		lineageTag: 8c1af66a-b19e-5349-b0a1-d036bdd93250
@@ -93,4 +93,3 @@ table fact_retention_curve
 				    Typed = Table.TransformColumnTypes(PromotedHeaders, {{"day_n", Int64.Type}, {"day_label", type text}, {"eligible_users", Int64.Type}, {"retained_users", Int64.Type}, {"classic_retention_pct", type number}, {"rolling_retention_pct", type number}, {"first_return_users", Int64.Type}, {"first_return_share_pct", type number}}, "en-US")
 				in
 				    Typed
-
